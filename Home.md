@@ -4,16 +4,6 @@
 
 Uma SDK Swift para acessar os serviços da [BrasilAPI](https://brasilapi.com.br) de forma simples e integrada.
 
-## 📖 Sumário
-
-- [Instalação](#-instalação)
-- [Como Usar](#-como-usar)
-- [Funcionalidades Implementadas](#-funcionalidades-implementadas)
-  - [Bancos](#-bancos)
-    - [Listar Bancos](#listar-bancos)
-    - [Listar Bancos](#buscar-banco-pelo-código)
-- [English Version](#-english-version)
-
 ## 📦 Instalação
 
 A SDK está disponível via [Swift Package Manager (SPM)](https://swift.org/package-manager/). Para adicioná-la ao seu projeto:
@@ -93,6 +83,7 @@ O método retorna a mesma modelagem de cima, mas como um único item do tipo `Br
 ### 🌎 Registro BR
 ---
 ### 💸 Taxas
+---
 
 ## 📄 Licença
 
