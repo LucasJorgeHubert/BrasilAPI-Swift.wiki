@@ -28,12 +28,29 @@ dependencies: [
 Retorna informações de todos os bancos do Brasil:
 
 ```swift
+import SwiftUI
 import BrasilAPI
 
-let banks = try await BrasilAPI().banking.listBanks()
+struct ContentView: View {
+    @State var banks: [BrasilAPIBankModel] = []
+    var body: some View {
+        VStack {
+            List(banks, id: \.self) { bank in
+                Text(bank.name ?? "")
+            }
+        }
+        .task {
+            do {
+                banks = try await BrasilAPI().banking.listBanks()
+            } catch {
+                print(error)
+            }
+        }
+    }
+}
 ```
 O método retorna uma lista de objetos do tipo `[BrasilAPIBankModel]`:
-```
+```swift
 public struct BrasilAPIBankModel: Codable {
     let ispb: String
     let name: String?
@@ -45,9 +62,8 @@ public struct BrasilAPIBankModel: Codable {
 ### Buscar banco pelo código
 Busca as informações de um banco a partir de um código:
 ```swift
-import BrasilAPI
-
-let banks = try await BrasilAPI().banking.getBankByCode(code: String)
+[...]
+var bank: BrasilAPIBankModel = try await BrasilAPI().banking.getBankByCode(code: String)
 ```
 O método retorna a mesma modelagem de cima, mas como um único item do tipo `BrasilAPIBankModel`
 
